@@ -1,0 +1,46 @@
+# In-repo Prow job config (inrepoconfig).
+# Docs: https://docs.prow.k8s.io/docs/inrepoconfig/
+#
+# These are baseline presubmits shared by every template. Language variants
+# ADD compile/test jobs; they should not remove the security or docs gates.
+
+presubmits:
+  - name: pre-commit
+    always_run: true
+    decorate: true
+    spec:
+      containers:
+        - image: ghcr.io/pre-commit/pre-commit:latest
+          command: ["pre-commit"]
+          args: ["run", "--all-files", "--show-diff-on-failure"]
+
+  - name: secret-scan
+    always_run: true          # defense-in-depth: also runs even if local hooks bypassed
+    decorate: true
+    spec:
+      containers:
+        - image: zricethezav/gitleaks:latest
+          command: ["gitleaks"]
+          args: ["detect", "--source", ".", "--redact", "--verbose"]
+
+  - name: docs-build
+    run_if_changed: '^docs/'
+    decorate: true
+    spec:
+      containers:
+        - image: floryn90/hugo:ext-alpine
+          command: ["sh", "-c"]
+          args: ["cd docs && hugo --minify --gc"]
+
+postsubmits:
+  - name: docs-publish
+    branches:
+      - ^main$
+    run_if_changed: '^docs/'
+    decorate: true
+    spec:
+      containers:
+        - image: floryn90/hugo:ext-alpine
+          command: ["sh", "-c"]
+          args: ["cd docs && hugo --minify --gc"]
+          # Publishing to Pages / internal host is wired in .github/workflows/docs.yml

@@ -1,0 +1,19 @@
+# gitleaks configuration — extends the built-in default ruleset.
+# Docs: https://github.com/gitleaks/gitleaks#configuration
+
+title = "vks-app-eng baseline gitleaks config"
+
+[extend]
+# Start from gitleaks' maintained default rules, then customize below.
+useDefault = true
+
+[allowlist]
+description = "Baseline allowlist — keep tight; prefer fixing over allowlisting."
+paths = [
+  '''docs/content/en/.*\.md''',   # documentation examples (still reviewed)
+  '''(^|/)\.env\.example$''',      # example env files with placeholder values
+]
+regexes = [
+  '''EXAMPLE_[A-Z0-9_]+''',        # obviously-fake placeholder tokens
+  '''<PLACEHOLDER[^>]*>''',
+]

@@ -1,0 +1,26 @@
+# Baseline propagation (one-pager §6.8).
+# In language/workload VARIANT repos and consumer repos, this workflow opens an automated PR
+# when a new `baseline-vX.Y.Z` tag is published, so baseline improvements flow downstream.
+#
+# In THIS baseline repo it is a no-op placeholder (nothing upstream to sync from).
+name: baseline-sync
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Placeholder
+        run: |
+          echo "This is the baseline (source of truth); nothing to sync here."
+          echo "Variants replace this job with a real sync tool"
+          echo "(e.g. a template-sync action pointed at template-baseline)."

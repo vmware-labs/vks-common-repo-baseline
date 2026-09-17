@@ -1,0 +1,14 @@
+# Prow OWNERS — drives the approve and lgtm plugins.
+# Docs: https://www.kubernetes.dev/docs/guide/owners/
+#
+# approvers can /approve (holds final sign-off); reviewers can /lgtm.
+# Replace the placeholders with real GitHub handles or use aliases from OWNERS_ALIASES.
+
+approvers:
+  - vks-app-eng-maintainers-leads   # alias (see OWNERS_ALIASES)
+
+reviewers:
+  - vks-app-eng-maintainers-reviewers   # alias (see OWNERS_ALIASES)
+
+labels:
+  - area/baseline

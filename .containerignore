@@ -1,0 +1,16 @@
+# Honored by Podman/Buildah as .containerignore and by Docker as .dockerignore.
+.git
+.github
+docs/public
+docs/resources
+docs/node_modules
+bin
+dist
+build
+out
+coverage
+*.log
+*.md
+!README.md
+.pre-commit-config.yaml
+.claude

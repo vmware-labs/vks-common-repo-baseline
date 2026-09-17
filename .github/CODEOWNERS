@@ -1,0 +1,13 @@
+# GitHub CODEOWNERS — complements Prow OWNERS for PR review routing.
+# Docs: https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owners for everything in the repo.
+*                       @vmware-labs/vks-app-eng-maintainers
+
+# Baseline-critical paths (change with extra care).
+/.prow.yaml             @vmware-labs/vks-app-eng-maintainers
+/.pre-commit-config.yaml @vmware-labs/vks-app-eng-maintainers
+/.gitleaks.toml         @vmware-labs/vks-app-eng-maintainers
+/OWNERS                 @vmware-labs/vks-app-eng-maintainers
+/OWNERS_ALIASES         @vmware-labs/vks-app-eng-maintainers
+/docs/                  @vmware-labs/vks-app-eng-maintainers

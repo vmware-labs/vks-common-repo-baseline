@@ -1,0 +1,37 @@
+# Hugo site config — Docsy theme consumed as a Hugo Module.
+# Docs: https://www.docsy.dev/docs/get-started/docsy-as-module/
+baseURL = "https://<PLACEHOLDER-org>.github.io/<PLACEHOLDER-repo>/"
+title = "<PLACEHOLDER — Project> Docs"
+languageCode = "en-us"
+contentDir = "content/en"
+enableGitInfo = true
+
+[module]
+  proxy = "direct"
+  [[module.imports]]
+    path = "github.com/google/docsy"
+  [[module.imports]]
+    path = "github.com/google/docsy/dependencies"
+
+[params]
+  copyright = "VKS Platform App Engineering"
+  github_repo = "https://github.com/<PLACEHOLDER-org>/<PLACEHOLDER-repo>"
+  github_subdir = "docs"
+  offlineSearch = true
+
+[params.ui]
+  sidebar_menu_compact = true
+  breadcrumb_disable = false
+  navbar_logo = false
+
+[markup.goldmark.renderer]
+  unsafe = true   # allow inline HTML in Markdown (diagrams, callouts)
+
+[markup.highlight]
+  style = "tango"
+  lineNos = false
+
+[[menu.main]]
+  name = "Docs"
+  weight = 10
+  url = "/docs/"

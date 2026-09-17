@@ -1,0 +1,35 @@
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# --- Secrets (belt-and-suspenders; hooks also block these) ---
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+
+# --- Build / artifacts ---
+bin/
+dist/
+build/
+out/
+coverage/
+*.log
+
+# --- Containers ---
+*.tar
+
+# --- Docs (Hugo + Docsy) ---
+docs/public/
+docs/resources/
+docs/node_modules/
+docs/.hugo_build.lock
+
+# --- Language variants add their own ignores below this line ---

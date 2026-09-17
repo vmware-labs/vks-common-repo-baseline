@@ -1,0 +1,10 @@
+# Named reviewer/approver groups referenced from OWNERS files.
+# Docs: https://www.kubernetes.dev/docs/guide/owners/#owners_aliases
+
+aliases:
+  vks-app-eng-maintainers-leads:
+    - <PLACEHOLDER-github-handle-lead-1>
+    - <PLACEHOLDER-github-handle-lead-2>
+  vks-app-eng-maintainers-reviewers:
+    - <PLACEHOLDER-github-handle-reviewer-1>
+    - <PLACEHOLDER-github-handle-reviewer-2>
