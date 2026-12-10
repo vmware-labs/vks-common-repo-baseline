@@ -4,7 +4,7 @@
 # Multi-stage: build -> minimal distroless runtime.
 
 # --- build stage (variant replaces this) ---
-FROM docker.io/library/alpine:3.20 AS build
+FROM docker.io/library/alpine:3.25 AS build
 WORKDIR /src
 COPY . .
 # Variant build steps go here, producing an artifact under /out.

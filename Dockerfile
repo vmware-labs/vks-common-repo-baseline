@@ -7,7 +7,7 @@
 # syntax=docker/dockerfile:1
 
 # --- build stage (variant replaces this) ---
-FROM docker.io/library/alpine:3.20 AS build
+FROM docker.io/library/alpine:3.25 AS build
 WORKDIR /src
 COPY . .
 RUN mkdir -p /out && echo "replace-with-real-build" > /out/app
